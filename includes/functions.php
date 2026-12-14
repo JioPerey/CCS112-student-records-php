@@ -5,6 +5,12 @@ function escapeOutput($value)
     return htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
 }
 
+function redirectTo($location)
+{
+    header('Location: ' . $location);
+    exit;
+}
+
 function startSessionIfNeeded()
 {
     if (session_status() === PHP_SESSION_NONE) {
@@ -64,6 +70,17 @@ function getYearLevelOptions()
     ];
 }
 
+function getFormValuesFromStudent(array $student)
+{
+    $formValues = getEmptyFormValues();
+
+    foreach ($formValues as $fieldName => $emptyValue) {
+        $formValues[$fieldName] = (string) $student[$fieldName];
+    }
+
+    return $formValues;
+}
+
 function getEmptyFormValues()
 {
     return [
@@ -94,6 +111,32 @@ function collectFormValues(array $submittedData)
     }
 
     return $formValues;
+}
+
+function getValidRecordId($submittedValue)
+{
+    if (!is_string($submittedValue)) {
+        return 0;
+    }
+
+    if (!ctype_digit($submittedValue)) {
+        return 0;
+    }
+
+    return (int) $submittedValue;
+}
+
+function getStudentFullName(array $student)
+{
+    return $student['first_name'] . ' ' . $student['last_name'];
+}
+
+function getStudentInitials(array $student)
+{
+    $firstInitial = mb_substr($student['first_name'], 0, 1);
+    $lastInitial = mb_substr($student['last_name'], 0, 1);
+
+    return mb_strtoupper($firstInitial . $lastInitial);
 }
 
 function formatDisplayDate($dateValue, $displayFormat)
