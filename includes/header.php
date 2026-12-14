@@ -1,44 +1,81 @@
 <?php
 
 require_once __DIR__ . '/functions.php';
+require_once __DIR__ . '/icons.php';
 
-$pageTitle = $pageTitle ?? 'Student Record Management System';
+$pageTitle = $pageTitle ?? 'Rollbook';
 $activePage = $activePage ?? '';
 $flashMessage = pullFlashMessage();
+
+function getNavigationClass($linkPage, $activePage)
+{
+    if ($linkPage === $activePage) {
+        return 'sidebar-link is-active';
+    }
+
+    return 'sidebar-link';
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title><?= escapeOutput($pageTitle) ?> | Student Record Management System</title>
-  <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap.min.css">
+  <title><?= escapeOutput($pageTitle) ?> | Rollbook</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Reddit+Sans:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
-  <nav class="navbar navbar-expand-sm navbar-dark app-navbar">
-    <div class="container">
-      <a class="navbar-brand" href="index.php">Student Records</a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavigation" aria-controls="mainNavigation" aria-expanded="false" aria-label="Toggle navigation">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse" id="mainNavigation">
-        <ul class="navbar-nav ms-auto">
-          <li class="nav-item">
-            <a class="nav-link<?= $activePage === 'records' ? ' active' : '' ?>" href="index.php">All Students</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link<?= $activePage === 'create' ? ' active' : '' ?>" href="create.php">Add Student</a>
-          </li>
-        </ul>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-top">
+        <a class="brand" href="index.php">
+          <span class="brand-mark"><?php renderIcon('book'); ?></span>
+          <span class="brand-name">rollbook</span>
+        </a>
+        <button type="button" class="icon-button sidebar-close" data-sidebar-close aria-label="Close menu">
+          <?php renderIcon('close'); ?>
+        </button>
       </div>
-    </div>
-  </nav>
 
-  <main class="container py-4">
-    <?php if ($flashMessage !== null) : ?>
-      <div class="alert alert-<?= escapeOutput($flashMessage['type']) ?> alert-dismissible fade show" role="alert">
-        <?= escapeOutput($flashMessage['text']) ?>
-        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-      </div>
-    <?php endif; ?>
+      <nav class="sidebar-nav" aria-label="Main">
+        <a class="<?= getNavigationClass('records', $activePage) ?>" href="index.php">
+          <?php renderIcon('students'); ?>
+          <span>Students</span>
+        </a>
+        <a class="<?= getNavigationClass('create', $activePage) ?>" href="create.php">
+          <?php renderIcon('plus'); ?>
+          <span>New Student</span>
+        </a>
+      </nav>
+    </aside>
+
+    <div class="sidebar-backdrop" data-sidebar-close></div>
+
+    <div class="app-main">
+      <header class="top-bar">
+        <button type="button" class="icon-button menu-button" data-sidebar-open aria-label="Open menu" aria-controls="sidebar">
+          <?php renderIcon('menu'); ?>
+        </button>
+        <a href="create.php" class="button button-primary">
+          <?php renderIcon('plus'); ?>
+          <span>New Student</span>
+        </a>
+      </header>
+
+      <main class="page">
+        <?php if ($flashMessage !== null) : ?>
+          <div class="toast toast-<?= escapeOutput($flashMessage['type']) ?>" role="status" data-toast>
+            <?php if ($flashMessage['type'] === 'success') : ?>
+              <?php renderIcon('check'); ?>
+            <?php else : ?>
+              <?php renderIcon('warning'); ?>
+            <?php endif; ?>
+            <span class="toast-text"><?= escapeOutput($flashMessage['text']) ?></span>
+            <button type="button" class="icon-button toast-close" data-toast-close aria-label="Close message">
+              <?php renderIcon('close'); ?>
+            </button>
+          </div>
+        <?php endif; ?>
