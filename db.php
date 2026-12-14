@@ -2,7 +2,7 @@
 <?php
 
 const DATABASE_HOST = '127.0.0.1';
-const DATABASE_PORT = '3307';
+const DATABASE_PORT = '3306';
 const DATABASE_NAME = 'student_records_db';
 const DATABASE_USERNAME = 'root';
 const DATABASE_PASSWORD = '';
